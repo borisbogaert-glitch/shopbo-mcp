@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.borisbogaert-glitch/shopbo-mcp",
+  "title": "Shopbo",
+  "description": "Nightly-verified European webshop checkout road maps for AI agents. Zero payment custody.",
+  "version": "0.3.0",
+  "websiteUrl": "https://shopbo.eu",
+  "repository": {
+    "url": "https://github.com/borisbogaert-glitch/shopbo-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://staging.shopbo.eu/mcp"
+    }
+  ]
+}

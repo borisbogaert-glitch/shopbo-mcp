@@ -1,0 +1,50 @@
+# Shopbo MCP Server
+
+Nightly-verified European webshop checkout road maps for AI agents and browser-automation builders. Zero payment custody.
+
+Website: https://shopbo.eu
+Contact: info@shopbo.eu
+Operator: Tumbzup BV, Vismarkt 11, 3000 Leuven, Belgium (VAT BE0834.986.490)
+
+## What it does
+
+Instead of 15 to 30 flaky vision or DOM steps per checkout, your agent fetches a verified checkout road map in one call: cookie banners, guest checkout path, delivery and pickup options, address and VAT fields, payment handover (Bancontact, iDEAL, 3DS) and public "pay less here" tips.
+
+Your agent executes the steps in its own browser with its owner's payment method. Shopbo never holds money, never stores cards or passwords, and never places orders. Payment approval, CAPTCHAs and bot checks always hand back to the human buyer.
+
+## Proof
+
+Passed 2/2 live end-to-end tests with an independent outside AI agent: bikebat.be (about 2 min) and doezelf.nl (about 1 min), guest checkout to payment handover, HTTP 200 outcome telemetry.
+
+Coverage: 200 indexed European webshops across Belgium (91) and the Netherlands (109), plus on-demand robots.txt-compliant pan-EU platform-template fallback for Shopify, WooCommerce, PrestaShop, Lightspeed, Magento, and Shopware.
+
+## Connect
+
+MCP (Streamable HTTP): `https://staging.shopbo.eu/mcp`
+
+## Tools
+
+| Tool | Access | Purpose |
+| --- | --- | --- |
+| `check_shop_checkout_summary` | Free | Coverage, guest checkout availability, known blockers, last verified date |
+| `get_shop_checkout_instructions` | Metered (API key) | Step-by-step checkout road map and savings checks |
+| `report_checkout_outcome` | Free | Structured, non-PII success or failure report that triggers a re-test |
+
+## REST and discovery endpoints
+
+- `GET https://staging.shopbo.eu/llms.txt`
+- `GET https://staging.shopbo.eu/.well-known/mcp.json`
+- `GET https://staging.shopbo.eu/mcp/server-card`
+- `GET https://staging.shopbo.eu/api/v1/summary`
+- `GET https://staging.shopbo.eu/api/v1/instructions` (free preview; full road map needs `X-Api-Key`)
+- `POST https://staging.shopbo.eu/api/v1/outcome`
+- `GET https://staging.shopbo.eu/api/v1/pricing`
+- `GET https://staging.shopbo.eu/api/v1/scorecard`
+
+## Legal
+
+Shopbo is independent and not affiliated with listed merchants. Merchant removal: https://staging.shopbo.eu/merchant-removal
+
+## License
+
+MIT
