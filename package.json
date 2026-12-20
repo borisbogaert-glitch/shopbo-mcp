@@ -1,6 +1,6 @@
 {
   "name": "shopbo-mcp",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Nightly-verified European webshop checkout road maps for AI agents. Zero payment custody.",
   "mcpName": "io.github.borisbogaert-glitch/shopbo-mcp",
   "license": "MIT",
@@ -19,5 +19,19 @@
     "non-custodial",
     "eu-vat"
   ],
-  "private": false
+  "private": false,
+  "type": "module",
+  "bin": {
+    "shopbo-mcp": "bin/shopbo-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "glama.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
 }

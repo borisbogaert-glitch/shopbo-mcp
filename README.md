@@ -20,7 +20,37 @@ Coverage: 200 indexed European webshops across Belgium (91) and the Netherlands 
 
 ## Connect
 
-MCP (Streamable HTTP): `https://staging.shopbo.eu/mcp`
+MCP (Streamable HTTP): `https://api.shopbo.eu/mcp`
+
+### Option 1: remote install (works in any MCP client today)
+
+```json
+{
+  "mcpServers": {
+    "shopbo": { "command": "npx", "args": ["-y", "mcp-remote", "https://api.shopbo.eu/mcp"] }
+  }
+}
+```
+
+Or from a shell: `npx -y mcp-remote https://api.shopbo.eu/mcp`
+
+### Option 2: native npm wrapper (zero dependencies, Node 18+)
+
+```json
+{
+  "mcpServers": {
+    "shopbo": {
+      "command": "npx",
+      "args": ["-y", "shopbo-mcp"],
+      "env": { "SHOPBO_API_KEY": "YOUR_SHOPBO_API_KEY" }
+    }
+  }
+}
+```
+
+`SHOPBO_API_KEY` is optional. Free tools work without it; paid checkout routes and savings need it. Get a key at https://shopbo.eu/#pricing.
+
+Options: `SHOPBO_MCP_URL` or `--url <mcp_url>` to override the endpoint, `--help`, `--version`.
 
 ## Tools
 
@@ -28,22 +58,23 @@ MCP (Streamable HTTP): `https://staging.shopbo.eu/mcp`
 | --- | --- | --- |
 | `check_shop_checkout_summary` | Free | Coverage, guest checkout availability, known blockers, last verified date |
 | `get_shop_checkout_instructions` | Metered (API key) | Step-by-step checkout road map and savings checks |
+| `check_shop_savings` | Metered (API key) | Verified shipping thresholds, coupons and savings for a shop |
 | `report_checkout_outcome` | Free | Structured, non-PII success or failure report that triggers a re-test |
 
 ## REST and discovery endpoints
 
-- `GET https://staging.shopbo.eu/llms.txt`
-- `GET https://staging.shopbo.eu/.well-known/mcp.json`
-- `GET https://staging.shopbo.eu/mcp/server-card`
-- `GET https://staging.shopbo.eu/api/v1/summary`
-- `GET https://staging.shopbo.eu/api/v1/instructions` (free preview; full road map needs `X-Api-Key`)
-- `POST https://staging.shopbo.eu/api/v1/outcome`
-- `GET https://staging.shopbo.eu/api/v1/pricing`
-- `GET https://staging.shopbo.eu/api/v1/scorecard`
+- `GET https://api.shopbo.eu/llms.txt`
+- `GET https://api.shopbo.eu/.well-known/mcp.json`
+- `GET https://api.shopbo.eu/mcp/server-card`
+- `GET https://api.shopbo.eu/api/v1/summary`
+- `GET https://api.shopbo.eu/api/v1/instructions` (free preview; full road map needs `X-Api-Key`)
+- `POST https://api.shopbo.eu/api/v1/outcome`
+- `GET https://api.shopbo.eu/api/v1/pricing`
+- `GET https://api.shopbo.eu/api/v1/scorecard`
 
 ## Legal
 
-Shopbo is independent and not affiliated with listed merchants. Merchant removal: https://staging.shopbo.eu/merchant-removal
+Shopbo is independent and not affiliated with listed merchants. Merchant removal: https://api.shopbo.eu/merchant-removal
 
 ## License
 

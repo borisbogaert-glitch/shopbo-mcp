@@ -3,7 +3,7 @@
   "name": "io.github.borisbogaert-glitch/shopbo-mcp",
   "title": "Shopbo",
   "description": "Nightly-verified European webshop checkout road maps for AI agents. Zero payment custody.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "websiteUrl": "https://shopbo.eu",
   "repository": {
     "url": "https://github.com/borisbogaert-glitch/shopbo-mcp",
@@ -12,7 +12,25 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://staging.shopbo.eu/mcp"
+      "url": "https://api.shopbo.eu/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "shopbo-mcp",
+      "version": "0.4.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SHOPBO_API_KEY",
+          "description": "Optional Shopbo API key for paid routes",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }
