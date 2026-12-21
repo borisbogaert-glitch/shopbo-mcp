@@ -1,5 +1,7 @@
 # Shopbo MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-borisbogaert-glitch-shopbo-mcp-d62bfde8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-borisbogaert-glitch-shopbo-mcp-d62bfde8)
+
 Nightly-verified European webshop checkout road maps for AI agents and browser-automation builders. Zero payment custody.
 
 Website: https://shopbo.eu
