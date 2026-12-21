@@ -1,5 +1,7 @@
 # Shopbo MCP Server
 
+[![Shopbo MCP server](https://glama.ai/mcp/servers/borisbogaert-glitch/shopbo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/borisbogaert-glitch/shopbo-mcp)
+
 Nightly-verified European webshop checkout road maps for AI agents and browser-automation builders. Zero payment custody.
 
 Website: https://shopbo.eu
